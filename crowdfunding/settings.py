@@ -37,12 +37,18 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # app name console
+    'console',
+    # rest framework initialize
     'rest_framework',
     'rest_framework.authtoken', 
-    'console',
+    # to create api documintation
     'drf_spectacular',
+    # to allow react featch
+    'corsheaders',
 ]
 
+    # rest framework initialize TokenAuthentication
 AUTH_USER_MODEL = 'console.User'
 
 REST_FRAMEWORK = {
@@ -59,13 +65,19 @@ REST_FRAMEWORK = {
 
 }
 
-
+# to initialize corsheaders seitting
 SPECTACULAR_SETTINGS = {
     'TITLE': 'CrowdFunding API',
     'DESCRIPTION': 'API documentation for creating and managing fundraising campaigns',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 }
+
+# to initialize swager seitting
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
 
 
 MIDDLEWARE = [
@@ -76,6 +88,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # to allow react featch
+    'corsheaders.middleware.CorsMiddleware', 
 ]
 
 ROOT_URLCONF = 'crowdfunding.urls'
