@@ -23,12 +23,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('console.urls')),
 
-    # هذا الرابط يقوم بتحميل ملف الـ Schema (YAML file)
+
+    # This link downloads the Schema file (YAML file).
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
-    
-    # هذا الرابط هو الواجهة الرسومية الشهيرة (Swagger UI)
+    # This link is for the popular graphical interface (Swagger UI)
     path('api/schema/swagger-ui/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
-    
-    # واجهة بديلة وشكلها أنيق (Redoc)
+    # # An alternative interface with a sleek design (Redoc)
     path('api/schema/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
 ]

@@ -38,7 +38,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         """
-        دالة لإرجاع المشاريع مع إمكانية البحث بالتاريخ
+        A function to return projects with date search capability
         Bonus: Search for a project using date
         Example URL: /api/projects/?date=2023-10-25
         """
@@ -46,7 +46,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
         date_param = self.request.query_params.get('date', None)
         
         if date_param:
-            # البحث في تاريخ البداية أو النهاية
+            # Search for start or end date
             queryset = queryset.filter(
                 start_time__date=date_param
             ) | queryset.filter(
@@ -56,5 +56,5 @@ class ProjectViewSet(viewsets.ModelViewSet):
         return queryset
 
     def perform_create(self, serializer):
-        # تعيين المستخدم الحالي كصاحب للمشروع عند الإنشاء
+        # Set the current user as the project owner upon creation
         serializer.save(created_by=self.request.user)
